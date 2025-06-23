@@ -1,0 +1,12 @@
+# dependencies & build artefacts
+node_modules/
+*.log
+puppeteer_profile/
+risk_results.*
+*.png
+cookies.json
+user_data/
+
+# OS cruft
+.DS_Store
+Thumbs.db
