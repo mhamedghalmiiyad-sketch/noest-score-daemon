@@ -11,12 +11,22 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "axios": "^1.10.0",
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
     "ghost-cursor": "^1.4.1",
-    "puppeteer": "^24.10.2",
+    "puppeteer": "^24.33.0",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
     "user-agents": "^1.1.578",
-    "winston": "^3.17.0"
-  }
+    "winston": "^3.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gmiyad/bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gmiyad/bot/issues"
+  },
+  "homepage": "https://github.com/gmiyad/bot#readme"
 }

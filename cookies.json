@@ -1,0 +1,32 @@
+[
+  {
+    "name": "noest_express_session",
+    "value": "eyJpdiI6IlBaS1JvbmowZHVpcDl4dDI1VWlGblE9PSIsInZhbHVlIjoiRUFtVkt0QUl5UExVbGE1THFnKzFjdDUxdmxuYVY5Vy85ZnYrZm9CZUp1RWxGZmRQaUdzTFNzc2xhWUh3YWhOaG9VTG50YjZWcHR6K3A2eHFadm9FYjRCRUlqcEpIUkRseGVyS3lpNlBpdHR0c3JUenYzMEhhZy9MVHBicVp2aHMiLCJtYWMiOiI1N2NjNjIyMDU5YzRlNzYyNDAyMmMyNDczZDY1YWMyODVjNjJhNzYxOWM5NWFiYmVkMzgzN2ZiNjc2NmM2YjcxIiwidGFnIjoiIn0%3D",
+    "domain": "app.noest-dz.com",
+    "path": "/",
+    "expires": 1750597916.812708,
+    "size": 363,
+    "httpOnly": true,
+    "secure": false,
+    "session": false,
+    "sameSite": "Lax",
+    "priority": "Medium",
+    "sameParty": false,
+    "sourceScheme": "Secure"
+  },
+  {
+    "name": "XSRF-TOKEN",
+    "value": "eyJpdiI6InIxUXJkQUM1OVlzT2RYMGVhOFhSYmc9PSIsInZhbHVlIjoiYUsyd3RSaFFqNWRPRWszRE9veWtONVp5MkR5Z0VZVXlJV29OVDQ0VHB6TEYzZi9Kd1RiZ2R2MW80azl3SWFvTTUzTWQ4VVdJY2VaNzFBZFRzZlNMUUkyNlN3b0pydjQ2QlpCaE9zS1A0OTJhdktyaGRlM3h3TGRmKy9yeTNWa08iLCJtYWMiOiI5MTBhNWE3MjUxMWExYjhhNzBmNDdiZjQ1NzgyMTI0M2E5OGIyNTIyMjk3NmQyZDdhYzA4YzFkMzJkNjEzNGJkIiwidGFnIjoiIn0%3D",
+    "domain": "app.noest-dz.com",
+    "path": "/",
+    "expires": 1750597916.812291,
+    "size": 352,
+    "httpOnly": false,
+    "secure": false,
+    "session": false,
+    "sameSite": "Lax",
+    "priority": "Medium",
+    "sameParty": false,
+    "sourceScheme": "Secure"
+  }
+]

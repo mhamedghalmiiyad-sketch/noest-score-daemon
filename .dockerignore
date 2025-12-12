@@ -1,0 +1,7 @@
+node_modules
+.env
+daemon.log
+debug_orders.html
+debug_orders.png
+puppeteer_profile
+master_tracking.txt

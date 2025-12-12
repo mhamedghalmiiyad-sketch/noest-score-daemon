@@ -1,12 +1,7 @@
-# dependencies & build artefacts
 node_modules/
-*.log
+.env
+daemon.log
+debug_orders.html
+debug_orders.png
 puppeteer_profile/
-risk_results.*
-*.png
-cookies.json
-user_data/
-
-# OS cruft
-.DS_Store
-Thumbs.db
+master_tracking.txt

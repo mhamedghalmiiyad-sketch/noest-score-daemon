@@ -1,0 +1,92 @@
+[
+  {
+    "phone": "0770781341",
+    "level": "High",
+    "delivered": 5,
+    "returned": 20,
+    "message": "High risk – 5 livrés, 20 retournés",
+    "returnRate": "400.0",
+    "timestamp": "2025-06-23T01:44:24.497Z"
+  },
+  {
+    "phone": "0663733083",
+    "level": "High",
+    "delivered": 1,
+    "returned": 4,
+    "message": "High risk – 1 livrés, 4 retournés",
+    "returnRate": "400.0",
+    "timestamp": "2025-06-23T01:44:45.014Z"
+  },
+  {
+    "phone": "0665682378",
+    "level": "High",
+    "delivered": 0,
+    "returned": 0,
+    "message": "High risk – 0 livrés, 0 retournés",
+    "returnRate": "0.0",
+    "timestamp": "2025-06-23T01:44:58.005Z"
+  },
+  {
+    "phone": "0770781341",
+    "level": "High",
+    "delivered": 0,
+    "returned": 0,
+    "message": "High risk – 0 livrés, 0 retournés",
+    "returnRate": "0.0",
+    "timestamp": "2025-06-24T18:03:29.428Z"
+  },
+  {
+    "phone": "0665682378",
+    "level": "High",
+    "delivered": 0,
+    "returned": 0,
+    "message": "High risk – 0 livrés, 0 retournés",
+    "returnRate": "0.0",
+    "timestamp": "2025-06-24T18:04:00.919Z"
+  },
+  {
+    "phone": "0665682378",
+    "level": "High",
+    "delivered": 2,
+    "returned": 0,
+    "message": "High risk – 2 livrés, 0 retournés",
+    "returnRate": "0.0",
+    "timestamp": "2025-06-24T18:04:22.548Z"
+  },
+  {
+    "phone": "0770781341",
+    "level": "High",
+    "delivered": 0,
+    "returned": 0,
+    "message": "High risk – 0 livrés, 0 retournés",
+    "returnRate": "0.0",
+    "timestamp": "2025-06-24T18:04:43.982Z"
+  },
+  {
+    "phone": "0540178342",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "😶 Aucune information",
+    "returnRate": "0.0",
+    "timestamp": "2025-12-12T23:16:29.892Z"
+  },
+  {
+    "phone": "0540178342",
+    "level": "Low",
+    "delivered": 5,
+    "returned": 0,
+    "message": "😊 Risque de retour Faible",
+    "returnRate": "0.0",
+    "timestamp": "2025-12-12T23:19:30.106Z"
+  },
+  {
+    "phone": "0559690490",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "😶 Aucune information",
+    "returnRate": "0.0",
+    "timestamp": "2025-12-12T23:22:08.015Z"
+  }
+]

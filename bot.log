@@ -1,0 +1,613 @@
+2025-06-22 11:24:02 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:24:02 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:24:02 [INFO]: Loading risk_results.json
+2025-06-22 11:24:02 [INFO]: Loaded risk_results.json: [
+  {
+    "phone": "0549825843",
+    "level": "Low",
+    "delivered": 4,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T09:21:10.715Z"
+  },
+  {
+    "phone": "0776880143",
+    "level": "High",
+    "delivered": 1,
+    "returned": 5,
+    "message": "High return risk - careful consideration needed",
+    "timestamp": "2025-06-22T09:52:59.310Z"
+  },
+  {
+    "phone": "0550970713",
+    "level": "Low",
+    "delivered": 2,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T10:09:20.233Z"
+  },
+  {
+    "phone": "0665685772",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No historical data available",
+    "timestamp": "2025-06-22T10:12:52.550Z"
+  }
+]
+2025-06-22 11:24:02 [INFO]: No valid cached result for phone: 0553901276
+2025-06-22 11:24:02 [INFO]: Updating order C0Z-35B-09403418 with phone: 0553901276
+2025-06-22 11:24:03 [INFO]: Update API response: {"success":true}
+2025-06-22 11:24:03 [INFO]: Order update successful
+2025-06-22 11:24:03 [INFO]: Launching browser
+2025-06-22 11:24:04 [INFO]: Setting up request interception
+2025-06-22 11:24:04 [INFO]: Navigation attempt 1
+2025-06-22 11:24:04 [INFO]: Loading cookies
+2025-06-22 11:24:04 [INFO]: Cookies loaded successfully
+2025-06-22 11:24:04 [INFO]: Navigating to orders page with cookies
+2025-06-22 11:24:08 [INFO]: Current URL: https://app.noest-dz.com/validation/orders
+2025-06-22 11:24:08 [INFO]: Direct navigation successful
+2025-06-22 11:24:08 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 11:24:08 [INFO]: Mimicking human mouse movement
+2025-06-22 11:24:09 [INFO]: Search completed
+2025-06-22 11:24:09 [INFO]: Extracting risk info for phone: 0553901276
+2025-06-22 11:24:09 [ERROR]: Error in extractRiskInfo: logger is not defined
+2025-06-22 11:24:09 [INFO]: Adding result for phone: 0553901276
+2025-06-22 11:24:09 [INFO]: Loading risk_results.json
+2025-06-22 11:24:09 [INFO]: Loaded risk_results.json: [
+  {
+    "phone": "0549825843",
+    "level": "Low",
+    "delivered": 4,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T09:21:10.715Z"
+  },
+  {
+    "phone": "0776880143",
+    "level": "High",
+    "delivered": 1,
+    "returned": 5,
+    "message": "High return risk - careful consideration needed",
+    "timestamp": "2025-06-22T09:52:59.310Z"
+  },
+  {
+    "phone": "0550970713",
+    "level": "Low",
+    "delivered": 2,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T10:09:20.233Z"
+  },
+  {
+    "phone": "0665685772",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No historical data available",
+    "timestamp": "2025-06-22T10:12:52.550Z"
+  }
+]
+2025-06-22 11:24:09 [INFO]: Saving results
+2025-06-22 11:24:09 [INFO]: Results saved to JSON and CSV
+2025-06-22 11:24:09 [INFO]: Result added: {"phone":"0553901276","level":"Unknown","delivered":0,"returned":0,"message":"No information found","timestamp":"2025-06-22T10:24:09.096Z"}
+2025-06-22 11:24:09 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0%
+2025-06-22 11:24:09 [INFO]: Closing browser
+2025-06-22 11:25:46 [INFO]: Starting risk assessment for phone: 0665685772
+2025-06-22 11:25:46 [INFO]: Checking cache for phone: 0665685772
+2025-06-22 11:25:46 [INFO]: Loading risk_results.json
+2025-06-22 11:25:46 [INFO]: Loaded risk_results.json: [
+  {
+    "phone": "0549825843",
+    "level": "Low",
+    "delivered": 4,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T09:21:10.715Z"
+  },
+  {
+    "phone": "0776880143",
+    "level": "High",
+    "delivered": 1,
+    "returned": 5,
+    "message": "High return risk - careful consideration needed",
+    "timestamp": "2025-06-22T09:52:59.310Z"
+  },
+  {
+    "phone": "0550970713",
+    "level": "Low",
+    "delivered": 2,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T10:09:20.233Z"
+  },
+  {
+    "phone": "0665685772",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No historical data available",
+    "timestamp": "2025-06-22T10:12:52.550Z"
+  },
+  {
+    "phone": "0553901276",
+    "level": "Unknown",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No information found",
+    "timestamp": "2025-06-22T10:24:09.096Z"
+  }
+]
+2025-06-22 11:25:46 [INFO]: Found valid cached result for phone: 0665685772
+2025-06-22 11:25:46 [INFO]: 0665685772 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0% [CACHED]
+2025-06-22 11:26:18 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:26:18 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:26:18 [INFO]: Loading risk_results.json
+2025-06-22 11:26:18 [INFO]: Loaded risk_results.json: [
+  {
+    "phone": "0549825843",
+    "level": "Low",
+    "delivered": 4,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T09:21:10.715Z"
+  },
+  {
+    "phone": "0776880143",
+    "level": "High",
+    "delivered": 1,
+    "returned": 5,
+    "message": "High return risk - careful consideration needed",
+    "timestamp": "2025-06-22T09:52:59.310Z"
+  },
+  {
+    "phone": "0550970713",
+    "level": "Low",
+    "delivered": 2,
+    "returned": 0,
+    "message": "Low return risk - reliable customer",
+    "timestamp": "2025-06-22T10:09:20.233Z"
+  },
+  {
+    "phone": "0665685772",
+    "level": "None",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No historical data available",
+    "timestamp": "2025-06-22T10:12:52.550Z"
+  },
+  {
+    "phone": "0553901276",
+    "level": "Unknown",
+    "delivered": 0,
+    "returned": 0,
+    "message": "No information found",
+    "timestamp": "2025-06-22T10:24:09.096Z"
+  }
+]
+2025-06-22 11:26:18 [INFO]: Found valid cached result for phone: 0553901276
+2025-06-22 11:26:18 [INFO]: Updating order C0Z-35B-09403418 with phone: 0553901276
+2025-06-22 11:26:21 [ERROR]: Error updating order: timeout of 3000ms exceeded
+2025-06-22 11:26:21 [ERROR]: Error: Failed to update order
+2025-06-22 11:31:48 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:31:48 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:31:48 [INFO]: Loading risk_results.json
+2025-06-22 11:31:48 [INFO]: Loaded 5 valid results
+2025-06-22 11:31:48 [INFO]: Found valid cached result for phone: 0553901276
+2025-06-22 11:31:48 [INFO]: Updating order C0Z-35B-09403418 with phone: 0553901276
+2025-06-22 11:31:53 [ERROR]: Error updating order: timeout of 5000ms exceeded
+2025-06-22 11:31:53 [ERROR]: Request timed out
+2025-06-22 11:31:53 [ERROR]: API request timed out. Please check your internet connection or try again later.
+2025-06-22 11:31:53 [ERROR]: Error: Failed to update order: timeout
+2025-06-22 11:34:16 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:34:16 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:34:16 [INFO]: Loading risk_results.json
+2025-06-22 11:34:16 [INFO]: Loaded 5 valid results
+2025-06-22 11:34:16 [INFO]: Found valid cached result for phone: 0553901276
+2025-06-22 11:34:16 [INFO]: Updating order C0Z-35B-09403418 with phone: 0553901276
+2025-06-22 11:34:17 [INFO]: Update API response status: 200
+2025-06-22 11:34:17 [INFO]: Update API response: {"success":true}
+2025-06-22 11:34:17 [INFO]: Order update successful
+2025-06-22 11:34:17 [INFO]: Launching browser
+2025-06-22 11:34:18 [INFO]: Setting up request interception
+2025-06-22 11:34:18 [INFO]: Navigation attempt 1
+2025-06-22 11:34:18 [INFO]: Loading cookies
+2025-06-22 11:34:18 [INFO]: Cookies loaded successfully
+2025-06-22 11:34:18 [INFO]: Navigating to orders page with cookies
+2025-06-22 11:34:28 [ERROR]: Navigation error (attempt 1): Navigation timeout of 10000 ms exceeded
+2025-06-22 11:34:29 [INFO]: Navigation attempt 2
+2025-06-22 11:34:29 [INFO]: Loading cookies
+2025-06-22 11:34:29 [INFO]: Cookies loaded successfully
+2025-06-22 11:34:29 [INFO]: Navigating to orders page with cookies
+2025-06-22 11:34:37 [INFO]: Current URL: https://app.noest-dz.com/validation/orders
+2025-06-22 11:34:37 [INFO]: Direct navigation successful
+2025-06-22 11:34:37 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 11:34:38 [INFO]: Mimicking human mouse movement
+2025-06-22 11:34:39 [INFO]: Search completed
+2025-06-22 11:34:39 [INFO]: Extracting risk info for phone: 0553901276
+2025-06-22 11:34:39 [INFO]: Adding result for phone: 0553901276
+2025-06-22 11:34:39 [INFO]: Loading risk_results.json
+2025-06-22 11:34:39 [INFO]: Loaded 5 valid results
+2025-06-22 11:34:39 [INFO]: Saving results
+2025-06-22 11:34:39 [INFO]: Results saved to JSON and CSV (5 entries)
+2025-06-22 11:34:39 [INFO]: Result added: {"phone":"0553901276","level":"None","delivered":0,"returned":0,"message":"No historical data available","timestamp":"2025-06-22T10:34:39.371Z"}
+2025-06-22 11:34:39 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0%
+2025-06-22 11:34:39 [INFO]: Closing browser
+2025-06-22 11:35:14 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:35:14 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:35:14 [INFO]: Loading risk_results.json
+2025-06-22 11:35:14 [INFO]: Loaded 5 valid results
+2025-06-22 11:35:14 [INFO]: Found valid cached result for phone: 0553901276
+2025-06-22 11:35:14 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0% [CACHED]
+2025-06-22 11:45:51 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:45:51 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:45:51 [INFO]: Loading risk_results.json
+2025-06-22 11:45:51 [INFO]: Loaded 5 valid results
+2025-06-22 11:45:51 [INFO]: Found valid cached result for phone: 0553901276 (age: 0.2h)
+2025-06-22 11:45:51 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0% [CACHED]
+2025-06-22 11:45:51 [INFO]: Total execution time: 0.019s
+2025-06-22 11:46:03 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 11:46:03 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 11:46:03 [INFO]: Loading risk_results.json
+2025-06-22 11:46:03 [INFO]: Loaded 5 valid results
+2025-06-22 11:46:03 [INFO]: Found valid cached result for phone: 0553901276 (age: 0.2h)
+2025-06-22 11:46:03 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0% [CACHED]
+2025-06-22 11:46:03 [INFO]: Total execution time: 0.011s
+2025-06-22 12:07:30 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 12:07:30 [INFO]: Checking cache for phone: 0553901276
+2025-06-22 12:07:30 [INFO]: Loading risk_results.json
+2025-06-22 12:07:30 [INFO]: Loaded 5 valid results
+2025-06-22 12:07:30 [INFO]: Found valid cached result for phone: 0553901276 (age: 0.5h)
+2025-06-22 12:07:30 [INFO]: 0553901276 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0% [CACHED]
+2025-06-22 12:07:30 [INFO]: Total execution time: 0.015s
+2025-06-22 12:10:08 [INFO]: Starting risk assessment for phone: 0553901276
+2025-06-22 12:10:08 [INFO]: Forcing fresh assessment, bypassing cache
+2025-06-22 12:10:08 [INFO]: Attempt 1/3
+2025-06-22 12:10:08 [INFO]: Updating order C0Z-35B-09403418 with phone: 0553901276
+2025-06-22 12:10:09 [INFO]: Update API response status: 200
+2025-06-22 12:10:09 [INFO]: Update API response: {"success":true}
+2025-06-22 12:10:09 [INFO]: Order update successful
+2025-06-22 12:10:09 [INFO]: Launching browser
+2025-06-22 12:10:10 [INFO]: Setting up request interception
+2025-06-22 12:10:10 [INFO]: Attempt 1/3
+2025-06-22 12:10:10 [INFO]: Attempting navigation to orders page
+2025-06-22 12:10:10 [INFO]: Loading cookies
+2025-06-22 12:10:10 [INFO]: Loaded 2 cookies successfully
+2025-06-22 12:10:10 [INFO]: Navigating to orders page with cookies
+2025-06-22 12:10:19 [INFO]: Current URL: https://app.noest-dz.com/validation/orders
+2025-06-22 12:10:19 [INFO]: Direct navigation successful
+2025-06-22 12:10:19 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 12:10:19 [INFO]: Mimicking human mouse movement
+2025-06-22 12:10:21 [INFO]: Search completed
+2025-06-22 12:10:23 [INFO]: Starting enhanced risk extraction for phone: 0553901276
+2025-06-22 12:10:26 [INFO]: Table loaded, proceeding with extraction
+2025-06-22 12:10:26 [INFO]: Extracting risk info for phone: 0553901276
+2025-06-22 12:10:26 [INFO]: Successfully extracted risk info: {"level":"Low","delivered":16,"returned":0,"message":"Risque de retour faible - 16 livrés, 0 retournés"}
+2025-06-22 12:10:26 [INFO]: Final risk info: {"level":"Low","delivered":16,"returned":0,"message":"Risque de retour faible - 16 livrés, 0 retournés"}
+2025-06-22 12:10:26 [INFO]: Adding result for phone: 0553901276
+2025-06-22 12:10:26 [INFO]: Loading risk_results.json
+2025-06-22 12:10:26 [INFO]: Loaded 5 valid results
+2025-06-22 12:10:26 [INFO]: Saving results
+2025-06-22 12:10:26 [INFO]: Results saved to JSON and CSV (5 entries)
+2025-06-22 12:10:26 [INFO]: Result added: {"phone":"0553901276","level":"Low","delivered":16,"returned":0,"message":"Risque de retour faible - 16 livrés, 0 retournés","timestamp":"2025-06-22T11:10:26.747Z"}
+2025-06-22 12:10:26 [INFO]: 0553901276 | 😊 Risque de retour Faible | Livrés: 16 Retournés: 0 | Rate: 0.0%
+2025-06-22 12:10:26 [INFO]: Closing browser
+2025-06-22 12:10:26 [INFO]: Total execution time: 18.491s
+2025-06-22 12:11:44 [INFO]: Starting risk assessment for phone: 0551321987
+2025-06-22 12:11:44 [INFO]: Forcing fresh assessment, bypassing cache
+2025-06-22 12:11:44 [INFO]: Attempt 1/3
+2025-06-22 12:11:44 [INFO]: Updating order C0Z-35B-09403418 with phone: 0551321987
+2025-06-22 12:11:45 [INFO]: Update API response status: 200
+2025-06-22 12:11:45 [INFO]: Update API response: {"success":true}
+2025-06-22 12:11:45 [INFO]: Order update successful
+2025-06-22 12:11:45 [INFO]: Launching browser
+2025-06-22 12:11:46 [INFO]: Setting up request interception
+2025-06-22 12:11:46 [INFO]: Attempt 1/3
+2025-06-22 12:11:46 [INFO]: Attempting navigation to orders page
+2025-06-22 12:11:46 [INFO]: Loading cookies
+2025-06-22 12:11:46 [INFO]: Loaded 2 cookies successfully
+2025-06-22 12:11:46 [INFO]: Navigating to orders page with cookies
+2025-06-22 12:11:47 [INFO]: Current URL: https://app.noest-dz.com/login
+2025-06-22 12:11:47 [INFO]: Cookie navigation failed, performing fresh login
+2025-06-22 12:11:48 [INFO]: Performing login
+2025-06-22 12:11:48 [INFO]: Typing into selector input[type="email"]: almaparfum16@gmail.com
+2025-06-22 12:11:49 [INFO]: Typing into selector input[type="password"]: 21oct2025
+2025-06-22 12:11:49 [INFO]: Mimicking human mouse movement
+2025-06-22 12:11:50 [INFO]: Login button clicked, waiting for navigation...
+2025-06-22 12:11:57 [INFO]: Current URL after login: https://app.noest-dz.com/validation/orders
+2025-06-22 12:11:57 [INFO]: Saving cookies
+2025-06-22 12:11:57 [INFO]: Saved 2 cookies
+2025-06-22 12:11:57 [INFO]: Login successful
+2025-06-22 12:11:57 [INFO]: Navigating to orders page after login
+2025-06-22 12:11:58 [INFO]: Navigation to orders page successful
+2025-06-22 12:11:58 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 12:11:58 [INFO]: Mimicking human mouse movement
+2025-06-22 12:12:01 [INFO]: Search completed
+2025-06-22 12:12:02 [INFO]: Starting enhanced risk extraction for phone: 0551321987
+2025-06-22 12:12:06 [INFO]: Table loaded, proceeding with extraction
+2025-06-22 12:12:06 [INFO]: Extracting risk info for phone: 0551321987
+2025-06-22 12:12:06 [INFO]: Successfully extracted risk info: {"level":"None","delivered":0,"returned":0,"message":"Aucune information disponible"}
+2025-06-22 12:12:06 [INFO]: Final risk info: {"level":"None","delivered":0,"returned":0,"message":"Aucune information disponible"}
+2025-06-22 12:12:06 [INFO]: Adding result for phone: 0551321987
+2025-06-22 12:12:06 [INFO]: Loading risk_results.json
+2025-06-22 12:12:06 [INFO]: Loaded 5 valid results
+2025-06-22 12:12:06 [INFO]: Saving results
+2025-06-22 12:12:06 [INFO]: Results saved to JSON and CSV (6 entries)
+2025-06-22 12:12:06 [INFO]: Result added: {"phone":"0551321987","level":"None","delivered":0,"returned":0,"message":"Aucune information disponible","timestamp":"2025-06-22T11:12:06.181Z"}
+2025-06-22 12:12:06 [INFO]: 0551321987 | 😶 Aucune information | Livrés: 0 Retournés: 0 | Rate: 0.0%
+2025-06-22 12:12:06 [INFO]: Closing browser
+2025-06-22 12:12:06 [INFO]: Total execution time: 21.684s
+2025-06-22 12:12:50 [INFO]: Starting risk assessment for phone: 0663733083
+2025-06-22 12:12:50 [INFO]: Forcing fresh assessment, bypassing cache
+2025-06-22 12:12:50 [INFO]: Attempt 1/3
+2025-06-22 12:12:50 [INFO]: Updating order C0Z-35B-09403418 with phone: 0663733083
+2025-06-22 12:12:51 [INFO]: Update API response status: 200
+2025-06-22 12:12:51 [INFO]: Update API response: {"success":true}
+2025-06-22 12:12:51 [INFO]: Order update successful
+2025-06-22 12:12:51 [INFO]: Launching browser
+2025-06-22 12:12:51 [INFO]: Setting up request interception
+2025-06-22 12:12:51 [INFO]: Attempt 1/3
+2025-06-22 12:12:51 [INFO]: Attempting navigation to orders page
+2025-06-22 12:12:51 [INFO]: Loading cookies
+2025-06-22 12:12:51 [INFO]: Loaded 2 cookies successfully
+2025-06-22 12:12:51 [INFO]: Navigating to orders page with cookies
+2025-06-22 12:12:56 [INFO]: Current URL: https://app.noest-dz.com/validation/orders
+2025-06-22 12:12:56 [INFO]: Direct navigation successful
+2025-06-22 12:12:56 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 12:12:56 [INFO]: Mimicking human mouse movement
+2025-06-22 12:12:58 [INFO]: Search completed
+2025-06-22 12:13:00 [INFO]: Starting enhanced risk extraction for phone: 0663733083
+2025-06-22 12:13:03 [INFO]: Table loaded, proceeding with extraction
+2025-06-22 12:13:03 [INFO]: Extracting risk info for phone: 0663733083
+2025-06-22 12:13:03 [INFO]: Successfully extracted risk info: {"level":"High","delivered":1,"returned":4,"message":"Risque de retour élevé - 1 livrés, 4 retournés"}
+2025-06-22 12:13:03 [INFO]: Final risk info: {"level":"High","delivered":1,"returned":4,"message":"Risque de retour élevé - 1 livrés, 4 retournés"}
+2025-06-22 12:13:03 [INFO]: Adding result for phone: 0663733083
+2025-06-22 12:13:03 [INFO]: Loading risk_results.json
+2025-06-22 12:13:03 [INFO]: Loaded 6 valid results
+2025-06-22 12:13:03 [INFO]: Saving results
+2025-06-22 12:13:03 [INFO]: Results saved to JSON and CSV (7 entries)
+2025-06-22 12:13:03 [INFO]: Result added: {"phone":"0663733083","level":"High","delivered":1,"returned":4,"message":"Risque de retour élevé - 1 livrés, 4 retournés","timestamp":"2025-06-22T11:13:03.902Z"}
+2025-06-22 12:13:03 [INFO]: 0663733083 | 😤 Risque de retour Élevé | Livrés: 1 Retournés: 4 | Rate: 400.0%
+2025-06-22 12:13:03 [INFO]: Closing browser
+2025-06-22 12:13:04 [INFO]: Total execution time: 13.524s
+2025-06-22 12:21:14 [INFO]: Starting risk assessment for phone: 0665685772
+2025-06-22 12:21:14 [INFO]: Updating order C0Z-35B-09403418 with phone: 0665685772
+2025-06-22 12:21:25 [WARN]: Table wait failed: Waiting for selector `table.dataTable` failed: Waiting failed: 5000ms exceeded
+2025-06-22 12:21:25 [INFO]: 0665685772 | ❓ Information inconnue | Livrés: 0 Retournés: 0 | Rate: 0.0%
+2025-06-22 12:21:25 [INFO]: Total execution time: 11.588s
+2025-06-22 12:31:39 [INFO]: Starting risk assessment for phone: 0665685772
+2025-06-22 12:31:39 [INFO]: Updating order C0Z-35B-09403418 with phone: 0665685772
+2025-06-22 12:31:53 [WARN]: Table wait failed: Waiting for selector `table.dataTable` failed: Waiting failed: 5000ms exceeded
+2025-06-22 12:31:53 [INFO]: 0665685772 | ❓ Information inconnue | Livrés: 0 Retournés: 0 | Rate: 0.0%
+2025-06-22 12:31:53 [INFO]: Total execution time: 13.767s
+2025-06-22 13:02:13 [INFO]: Starting risk assessment for phone: 0663733083
+2025-06-22 13:02:13 [INFO]: Checking cache for phone: 0663733083
+2025-06-22 13:02:13 [INFO]: Loading risk_results.json
+2025-06-22 13:02:13 [INFO]: Loaded 7 valid results
+2025-06-22 13:02:13 [INFO]: Found valid cached result for phone: 0663733083 (age: 0.8h)
+2025-06-22 13:02:13 [INFO]: 0663733083 | 😤 Risque de retour Élevé | Livrés: 1 Retournés: 4 | Taux de Retour: 400.0% [CACHED]
+2025-06-22 13:02:13 [INFO]: Total execution time: 0.011s
+2025-06-22 13:02:13 [INFO]: Total execution time: 0.012s
+2025-06-22 13:02:47 [INFO]: Starting risk assessment for phone: 0665685772
+2025-06-22 13:02:47 [INFO]: Checking cache for phone: 0665685772
+2025-06-22 13:02:47 [INFO]: Loading risk_results.json
+2025-06-22 13:02:47 [INFO]: Loaded 7 valid results
+2025-06-22 13:02:47 [INFO]: Found valid cached result for phone: 0665685772 (age: 0.5h)
+2025-06-22 13:02:47 [INFO]: 0665685772 | ❓ Information inconnue | Livrés: 0 Retournés: 0 | Taux de Retour: 0.0% [CACHED]
+2025-06-22 13:02:47 [INFO]: Total execution time: 0.012s
+2025-06-22 13:02:47 [INFO]: Total execution time: 0.013s
+2025-06-22 13:06:10 [INFO]: Starting risk assessment for phone: 0663733083
+2025-06-22 13:06:10 [INFO]: Initiating fresh assessment (local results cache bypassed).
+2025-06-22 13:06:10 [INFO]: Order Update/Create API Call attempt 1/3
+2025-06-22 13:06:10 [INFO]: Updating order C0Z-35B-09403418 with phone: 0663733083
+2025-06-22 13:06:11 [INFO]: Update API response status: 200
+2025-06-22 13:06:11 [INFO]: Update API response: {"success":true}
+2025-06-22 13:06:11 [INFO]: Order update successful
+2025-06-22 13:06:11 [WARN]: Could not connect to existing browser: ENOENT: no such file or directory, open 'C:\Users\iyad\Desktop\my-project\wsEndpoint.txt'. Launching new one.
+2025-06-22 13:06:11 [INFO]: New browser launched. WebSocket endpoint: ws://127.0.0.1:62425/devtools/browser/e0bc83ee-ad46-41a6-9b40-8d61b1ed5889
+2025-06-22 13:06:11 [INFO]: Setting up request interception for the new page
+2025-06-22 13:06:11 [INFO]: Page Navigation attempt 1/3
+2025-06-22 13:06:11 [INFO]: Navigating to orders page
+2025-06-22 13:06:12 [INFO]: Current URL after goto: https://app.noest-dz.com/login
+2025-06-22 13:06:12 [INFO]: Direct navigation led to login page, performing fresh login.
+2025-06-22 13:06:12 [INFO]: Performing login
+2025-06-22 13:06:13 [INFO]: Typing into selector input[type="email"]: almaparfum16@gmail.com
+2025-06-22 13:06:13 [INFO]: Typing into selector input[type="password"]: 21oct2025
+2025-06-22 13:06:13 [INFO]: Login button clicked, waiting for navigation or dashboard...
+2025-06-22 13:06:13 [WARN]: Login navigation/selector wait failed: page.waitForURL is not a function. Checking current URL for success.
+2025-06-22 13:06:13 [INFO]: Current URL after login: https://app.noest-dz.com/validation/orders
+2025-06-22 13:06:13 [INFO]: Login successful
+2025-06-22 13:06:13 [INFO]: Navigating to orders page after successful login.
+2025-06-22 13:06:16 [INFO]: Current URL after login and re-navigation: https://app.noest-dz.com/validation/orders
+2025-06-22 13:06:17 [INFO]: Navigation successful and data table content found.
+2025-06-22 13:06:17 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 13:06:17 [INFO]: Search initiated
+2025-06-22 13:06:17 [INFO]: Starting enhanced risk extraction for phone: 0663733083
+2025-06-22 13:06:17 [INFO]: Table rows loaded, proceeding with extraction.
+2025-06-22 13:06:17 [INFO]: Extracting risk info for phone: 0663733083
+2025-06-22 13:06:17 [INFO]: Successfully extracted risk info: {"level":"High","delivered":1,"returned":4,"message":"Risque de retour élevé - 1 livrés, 4 retournés"}
+2025-06-22 13:08:28 [INFO]: Starting risk assessment for phone: 0663733083
+2025-06-22 13:08:28 [INFO]: Initiating fresh assessment (local results cache bypassed).
+2025-06-22 13:08:28 [INFO]: Order Update/Create API Call attempt 1/3
+2025-06-22 13:08:28 [INFO]: Updating order C0Z-35B-09403418 with phone: 0663733083
+2025-06-22 13:08:29 [INFO]: Update API response status: 200
+2025-06-22 13:08:29 [INFO]: Update API response: {"success":true}
+2025-06-22 13:08:29 [INFO]: Order update successful
+2025-06-22 13:08:29 [INFO]: Attempting to connect to browser at ws://127.0.0.1:62425/devtools/browser/e0bc83ee-ad46-41a6-9b40-8d61b1ed5889
+2025-06-22 13:08:29 [WARN]: Could not connect to existing browser: connect ECONNREFUSED 127.0.0.1:62425. Launching new one.
+2025-06-22 13:08:29 [INFO]: New browser launched. WebSocket endpoint: ws://127.0.0.1:57113/devtools/browser/9c549654-8924-4728-8961-adfbf0d9ae47
+2025-06-22 13:08:30 [INFO]: Setting up request interception for the new page
+2025-06-22 13:08:30 [INFO]: Page Navigation attempt 1/3
+2025-06-22 13:08:30 [INFO]: Navigating to orders page
+2025-06-22 13:08:30 [INFO]: Current URL after goto: https://app.noest-dz.com/login
+2025-06-22 13:08:30 [INFO]: Direct navigation led to login page, performing fresh login.
+2025-06-22 13:08:30 [INFO]: Performing login
+2025-06-22 13:08:30 [INFO]: Typing into selector input[type="email"]: almaparfum16@gmail.com
+2025-06-22 13:08:30 [INFO]: Typing into selector input[type="password"]: 21oct2025
+2025-06-22 13:08:30 [INFO]: Login button clicked, waiting for navigation or dashboard...
+2025-06-22 13:08:30 [WARN]: Login navigation/selector wait failed: page.waitForURL is not a function. Checking current URL for success.
+2025-06-22 13:08:30 [INFO]: Current URL after login: https://app.noest-dz.com/login
+2025-06-22 13:08:30 [WARN]: Page Navigation attempt 1 failed: Login failed during navigation retry.
+2025-06-22 13:08:30 [INFO]: Retrying Page Navigation in 2000ms...
+2025-06-22 13:08:32 [INFO]: Page Navigation attempt 2/3
+2025-06-22 13:08:32 [INFO]: Navigating to orders page
+2025-06-22 13:08:33 [INFO]: Current URL after goto: https://app.noest-dz.com/validation/orders
+2025-06-22 13:08:33 [INFO]: Navigation successful and data table content found.
+2025-06-22 13:08:33 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 13:08:34 [INFO]: Search initiated
+2025-06-22 13:08:34 [INFO]: Starting enhanced risk extraction for phone: 0663733083
+2025-06-22 13:08:34 [INFO]: Table rows loaded, proceeding with extraction.
+2025-06-22 13:08:34 [INFO]: Extracting risk info for phone: 0663733083
+2025-06-22 13:08:34 [INFO]: Successfully extracted risk info: {"level":"None","delivered":0,"returned":0,"message":"Aucune information disponible"}
+2025-06-22 13:58:40 [INFO]: Starting risk assessment for phone: 0663733083
+2025-06-22 13:58:40 [INFO]: Initiating fresh assessment (local results cache bypassed).
+2025-06-22 13:58:40 [INFO]: Order Update/Create API Call attempt 1/3
+2025-06-22 13:58:40 [INFO]: Updating order C0Z-35B-09403418 with phone: 0663733083
+2025-06-22 13:58:41 [INFO]: Update API response status: 200
+2025-06-22 13:58:41 [INFO]: Update API response: {"success":true}
+2025-06-22 13:58:41 [INFO]: Order update successful
+2025-06-22 13:58:41 [INFO]: Attempting to connect to browser at ws://127.0.0.1:57113/devtools/browser/9c549654-8924-4728-8961-adfbf0d9ae47
+2025-06-22 13:58:41 [WARN]: Could not connect to existing browser: connect ECONNREFUSED 127.0.0.1:57113. Launching new one.
+2025-06-22 13:58:43 [INFO]: New browser launched. WebSocket endpoint: ws://127.0.0.1:55280/devtools/browser/6e2f26f7-8354-44dd-b422-60b9a7e411bc
+2025-06-22 13:58:44 [INFO]: Setting up request interception for the new page
+2025-06-22 13:58:44 [INFO]: Page Navigation attempt 1/3
+2025-06-22 13:58:44 [INFO]: Navigating to orders page
+2025-06-22 13:58:46 [INFO]: Current URL after goto: https://app.noest-dz.com/login
+2025-06-22 13:58:46 [INFO]: Direct navigation led to login page, performing fresh login.
+2025-06-22 13:58:47 [INFO]: Performing login
+2025-06-22 13:58:47 [INFO]: Typing into selector input[type="email"]: almaparfum16@gmail.com
+2025-06-22 13:58:47 [INFO]: Typing into selector input[type="password"]: 21oct2025
+2025-06-22 13:58:48 [INFO]: Login button clicked, waiting for navigation or dashboard...
+2025-06-22 13:58:48 [WARN]: Login navigation/selector wait failed: page.waitForURL is not a function. Checking current URL for success.
+2025-06-22 13:58:48 [INFO]: Current URL after login: https://app.noest-dz.com/validation/orders
+2025-06-22 13:58:48 [INFO]: Login successful
+2025-06-22 13:58:48 [INFO]: Navigating to orders page after successful login.
+2025-06-22 13:58:50 [INFO]: Current URL after login and re-navigation: https://app.noest-dz.com/validation/orders
+2025-06-22 13:58:50 [INFO]: Navigation successful and data table content found.
+2025-06-22 13:58:50 [INFO]: Searching for tracking: C0Z-35B-09403418
+2025-06-22 13:58:51 [INFO]: Search initiated
+2025-06-22 13:58:51 [INFO]: Starting enhanced risk extraction for phone: 0663733083
+2025-06-22 13:58:51 [INFO]: Table rows loaded, proceeding with extraction.
+2025-06-22 13:58:51 [INFO]: Extracting risk info for phone: 0663733083
+2025-06-22 13:58:51 [INFO]: Successfully extracted risk info: {"level":"High","delivered":1,"returned":4,"message":"Risque de retour élevé - 1 livrés, 4 retournés"}
+2025-06-23 02:11:00 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:11:02 [INFO] Launched new browser
+2025-06-23 02:11:02 [INFO] Navigate attempt 1/3
+2025-06-23 02:11:05 [ERROR] Cannot read properties of null (reading 'textContent')
+2025-06-23 02:11:05 [INFO] Done in 4.977s
+2025-06-23 02:19:50 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:19:52 [INFO] Launched new browser
+2025-06-23 02:19:52 [INFO] Navigate attempt 1/3
+2025-06-23 02:19:54 [INFO] 0540178342 | ❓ Unknown | Livrés:0 Retournés:0 | 0%
+2025-06-23 02:19:54 [INFO] Done in 3.372s
+2025-06-23 02:22:00 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:22:01 [INFO] Navigate attempt 1/3
+2025-06-23 02:22:04 [INFO] Done in 3.616s
+2025-06-23 02:24:44 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:24:46 [INFO] Navigate attempt 1/3
+2025-06-23 02:24:47 [INFO] Done in 3.076s
+2025‑06‑23 02:25:09 [INFO] UpdateOrder attempt 1/3
+2025‑06‑23 02:25:10 [INFO] Launched new browser
+2025‑06‑23 02:25:10 [INFO] Navigate attempt 1/3
+2025‑06‑23 02:25:12 [INFO] 0663733083 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025‑06‑23 02:25:12 [INFO] Done in 2.97s
+2025‑06‑23 02:29:50 [INFO] UpdateOrder attempt 1/3
+2025‑06‑23 02:29:51 [INFO] Launched new browser
+2025‑06‑23 02:29:51 [INFO] Navigate attempt 1/3
+2025‑06‑23 02:29:53 [INFO] 0663733083 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025‑06‑23 02:29:53 [INFO] Done in 2.49s
+2025‑06‑23 02:30:47 [INFO] UpdateOrder attempt 1/3
+2025‑06‑23 02:30:48 [INFO] Navigate attempt 1/3
+2025‑06‑23 02:30:50 [INFO] 0663733083 | High | Livrés:0 Retournés:0 | 0.0%
+2025‑06‑23 02:30:50 [INFO] Done in 2.99s
+2025-06-23 02:33:33 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:33:34 [INFO] Launched new browser
+2025-06-23 02:33:34 [INFO] Navigate attempt 1/3
+2025-06-23 02:33:36 [INFO] 0663733083 | 😤 High | Livrés:1 Retournés:4 | 400.0%
+2025-06-23 02:33:36 [INFO] Done in 3.721s
+2025-06-23 02:33:56 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:33:57 [INFO] Launched new browser
+2025-06-23 02:33:58 [INFO] Navigate attempt 1/3
+2025-06-23 02:34:00 [INFO] 0770781341 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025-06-23 02:34:00 [INFO] Done in 4.081s
+2025-06-23 02:38:28 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:38:29 [INFO] Launched new browser
+2025-06-23 02:38:29 [INFO] Navigate attempt 1/3
+2025-06-23 02:38:31 [INFO] 0663733083 | 😤 High | Livrés:1 Retournés:4 | 400.0%
+2025-06-23 02:38:31 [INFO] Done in 3.333s
+2025-06-23 02:39:07 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:39:08 [INFO] Launched new browser
+2025-06-23 02:39:08 [INFO] Navigate attempt 1/3
+2025-06-23 02:39:11 [INFO] 0770781341 | 😤 High | Livrés:5 Retournés:20 | 400.0%
+2025-06-23 02:39:11 [INFO] Done in 3.563s
+2025-06-23 02:44:20 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:44:21 [INFO] Launched new browser
+2025-06-23 02:44:21 [INFO] Navigate attempt 1/3
+2025-06-23 02:44:24 [INFO] 0770781341 | 😤 High | Livrés:5 Retournés:20 | 400.0%
+2025-06-23 02:44:41 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:44:43 [INFO] Launched new browser
+2025-06-23 02:44:43 [INFO] Navigate attempt 1/3
+2025-06-23 02:44:45 [INFO] 0663733083 | 😤 High | Livrés:1 Retournés:4 | 400.0%
+2025-06-23 02:44:54 [INFO] UpdateOrder attempt 1/3
+2025-06-23 02:44:55 [INFO] Launched new browser
+2025-06-23 02:44:55 [INFO] Navigate attempt 1/3
+2025-06-23 02:44:58 [INFO] 0665682378 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025-06-24 18:56:06 [INFO] UpdateOrder attempt 1/3
+2025-06-24 18:56:06 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:06 [INFO] Retrying in 2000ms
+2025-06-24 18:56:08 [INFO] UpdateOrder attempt 2/3
+2025-06-24 18:56:09 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:09 [INFO] Retrying in 3000ms
+2025-06-24 18:56:12 [INFO] UpdateOrder attempt 3/3
+2025-06-24 18:56:12 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:12 [ERROR] Order update/create failed
+2025-06-24 18:56:23 [INFO] UpdateOrder attempt 1/3
+2025-06-24 18:56:23 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:23 [INFO] Retrying in 2000ms
+2025-06-24 18:56:25 [INFO] UpdateOrder attempt 2/3
+2025-06-24 18:56:26 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:26 [INFO] Retrying in 3000ms
+2025-06-24 18:56:29 [INFO] UpdateOrder attempt 3/3
+2025-06-24 18:56:29 [WARN] UpdateOrder failed: Order update/create failed
+2025-06-24 18:56:29 [ERROR] Order update/create failed
+2025-06-24 18:57:44 [INFO] UpdateOrder attempt 1/3
+2025-06-24 18:58:21 [INFO] UpdateOrder attempt 1/3
+2025-06-24 18:58:56 [ERROR] Navigation timeout of 30000 ms exceeded
+2025-06-24 19:03:16 [INFO] UpdateOrder attempt 1/3
+2025-06-24 19:03:22 [INFO] Launched new browser
+2025-06-24 19:03:22 [INFO] Navigate attempt 1/3
+2025-06-24 19:03:29 [INFO] 0770781341 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025-06-24 19:03:56 [INFO] UpdateOrder attempt 1/3
+2025-06-24 19:03:58 [INFO] Launched new browser
+2025-06-24 19:03:58 [INFO] Navigate attempt 1/3
+2025-06-24 19:04:00 [INFO] 0665682378 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025-06-24 19:04:19 [INFO] UpdateOrder attempt 1/3
+2025-06-24 19:04:20 [INFO] Launched new browser
+2025-06-24 19:04:20 [INFO] Navigate attempt 1/3
+2025-06-24 19:04:22 [INFO] 0665682378 | 😤 High | Livrés:2 Retournés:0 | 0.0%
+2025-06-24 19:04:39 [INFO] UpdateOrder attempt 1/3
+2025-06-24 19:04:40 [INFO] Launched new browser
+2025-06-24 19:04:40 [INFO] Navigate attempt 1/3
+2025-06-24 19:04:43 [INFO] 0770781341 | 😤 High | Livrés:0 Retournés:0 | 0.0%
+2025-12-12 23:54:14 [INFO] UpdateOrder attempt 1/3
+2025-12-12 23:54:15 [WARN] UpdateOrder failed: Order update/create failed
+2025-12-12 23:54:15 [INFO] Retrying in 2000ms
+2025-12-12 23:54:17 [INFO] UpdateOrder attempt 2/3
+2025-12-12 23:54:18 [WARN] UpdateOrder failed: Order update/create failed
+2025-12-12 23:54:18 [INFO] Retrying in 3000ms
+2025-12-12 23:54:21 [INFO] UpdateOrder attempt 3/3
+2025-12-12 23:54:21 [WARN] UpdateOrder failed: Order update/create failed
+2025-12-12 23:54:21 [ERROR] Order update/create failed
+2025-12-13 00:15:57 [INFO] UpdateOrder attempt 1/3
+2025-12-13 00:16:03 [INFO] Launched new browser
+2025-12-13 00:16:04 [INFO] Navigate attempt 1/3
+2025-12-13 00:16:29 [INFO] 0540178342 | 😶 None | Livrés:0 Retournés:0 | 0.0%
+2025-12-13 00:19:20 [INFO] UpdateOrder attempt 1/3
+2025-12-13 00:19:23 [INFO] Launched new browser
+2025-12-13 00:19:23 [INFO] Navigate attempt 1/3
+2025-12-13 00:19:30 [INFO] 0540178342 | 😊 Risque de retour Faible | Livrés:5 Retournés:0 | 0.0%
+2025-12-13 00:21:36 [INFO] UpdateOrder attempt 1/3
+2025-12-13 00:21:38 [INFO] Launched new browser
+2025-12-13 00:21:39 [INFO] Navigate attempt 1/3
+2025-12-13 00:22:07 [WARN] Timeout waiting for scoring data for 0559690490
+2025-12-13 00:22:08 [INFO] 0559690490 | 😶 Aucune information | Livrés:0 Retournés:0 | 0.0%

@@ -33,7 +33,7 @@ const CONFIG = {
   apiToken: '35deBu3zCrJgtrvJYTN9JdHxkaQXx3v1UP8',
   userGuid: 'C0Z37DSW',
   phone: process.argv[2] || '0540178342',
-  dummyOrderTracking: 'C0Z-35B-09422636',
+  dummyOrderTracking: 'C0Z-35B-09448549',
   trackingPageUrl: 'https://app.noest-dz.com/validation/orders',
   loginUrl: 'https://app.noest-dz.com/login',
   credentials: {
@@ -43,13 +43,10 @@ const CONFIG = {
   apiTimeout: 10000,
   maxRetries: 3,
   retryDelay: 2000,
-  /**
-   * When TRUE the script will *always* close the browser instance and remove the
-   * wsEndpoint file at the end of every run.  This guarantees that `node` has
-   * no outstanding handles, so a single CTRL‑C cleanly terminates the process.
-   */
   alwaysCloseBrowser: true
 };
+
+const API_BASE = 'https://app.noest-dz.com';
 
 // ─────────────────────────────────────────────
 // Paths
@@ -63,13 +60,13 @@ const RESULTS_CSV_PATH = path.join(__dirname, 'risk_results.csv');
 // Globals
 // ─────────────────────────────────────────────
 let browserInstance = null;
+const communeCache = new Map();
 
 // ─────────────────────────────────────────────
 // Utility helpers
 // ─────────────────────────────────────────────
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-const delay = (ms, j = 0.1) => sleep(ms + ms * j * (Math.random() - 0.5));
 
 async function withRetry(fn, max = CONFIG.maxRetries, base = CONFIG.retryDelay, label = 'Operation') {
   let err;
@@ -136,27 +133,61 @@ async function addResult(phone, info) {
 }
 
 // ─────────────────────────────────────────────
-// API: update or create order with phone
+// API: Helper to get valid commune
+// ─────────────────────────────────────────────
+async function getValidCommuneName(wilayaId) {
+  if (communeCache.has(wilayaId)) return communeCache.get(wilayaId);
+
+  const res = await axios.get(`${API_BASE}/api/public/get/communes`, {
+    params: {
+      api_token: CONFIG.apiToken,
+      user_guid: CONFIG.userGuid,
+      wilaya_id: wilayaId
+    },
+    timeout: CONFIG.apiTimeout,
+    validateStatus: () => true
+  });
+
+  if (res.status !== 200 || !Array.isArray(res.data)) {
+    throw new Error(`Failed to get communes. status=${res.status} body=${JSON.stringify(res.data)}`);
+  }
+
+  const active = res.data.find(c => c && (c.is_active === 1 || c.is_active === true)) || res.data[0];
+  if (!active?.nom) throw new Error('No valid commune returned by API');
+
+  communeCache.set(wilayaId, active.nom);
+  return active.nom;
+}
+
+// ─────────────────────────────────────────────
+// API: Update or Create order
 // ─────────────────────────────────────────────
 async function updateOrderPhone(tracking, newPhone) {
   return withRetry(async () => {
+    // 1. Try UPDATE
     const update = await axios.post(
-      'https://app.noest-dz.com/api/public/update/order',
+      `${API_BASE}/api/public/update/order`,
       { api_token: CONFIG.apiToken, user_guid: CONFIG.userGuid, tracking, tel: newPhone },
       { timeout: CONFIG.apiTimeout, validateStatus: () => true }
     );
+
     if (update.data?.success) return { success: true, tracking };
 
+    // 2. Fallback CREATE
+    const wilayaId = 14;
+    const communeName = await getValidCommuneName(wilayaId);
+
     const create = await axios.post(
-      'https://app.noest-dz.com/api/public/create/order',
+      `${API_BASE}/api/public/create/order`,
       {
         api_token: CONFIG.apiToken,
         user_guid: CONFIG.userGuid,
+        reference: `TEST-${Date.now()}`,
         client: 'Test',
         phone: newPhone,
         adresse: 'Test',
-        wilaya_id: 14,
-        commune: 'Test',
+        wilaya_id: wilayaId,
+        commune: communeName,
         montant: 2000,
         produit: 'test',
         type_id: 1,
@@ -165,8 +196,12 @@ async function updateOrderPhone(tracking, newPhone) {
       },
       { timeout: CONFIG.apiTimeout, validateStatus: () => true }
     );
-    if (create.data?.success && create.data.tracking) return { success: true, tracking: create.data.tracking, isNew: true };
-    throw new Error('Order update/create failed');
+
+    if (create.data?.success && create.data.tracking) {
+      return { success: true, tracking: create.data.tracking, isNew: true };
+    }
+
+    throw new Error(`Order update/create failed. update=${JSON.stringify(update.data)} create=${JSON.stringify(create.data)}`);
   }, CONFIG.maxRetries, CONFIG.retryDelay, 'UpdateOrder');
 }
 
@@ -182,7 +217,7 @@ async function getBrowser() {
       logger.info('Re‑connected to existing browser');
       return browserInstance;
     }
-  } catch {/* cold‑start */ }
+  } catch { /* cold‑start */ }
 
   const ua = new UserAgent({ deviceCategory: 'desktop' }).toString();
   browserInstance = await puppeteer.launch({
@@ -260,88 +295,62 @@ async function searchForOrder(page, tracking) {
 }
 
 // ─────────────────────────────────────────────
-// Robust Risk extraction
+// Risk extraction with WAIT for Tooltip data
 // ─────────────────────────────────────────────
 async function extractRiskInfo(page, phone) {
   const digits = phone.replace(/\D/g, '');
-  let info = {
-    level: 'Unknown',
-    delivered: 0,
-    returned: 0,
-    message: 'Info not found'
-  };
 
+  // 1) Wait until ANY tooltip for this phone contains "Livrés:" (meaning scoring loaded)
   try {
-    await page.waitForFunction(
-      (d) => Array.from(document.querySelectorAll('tr')).some(r => r.innerText.replace(/\D/g, '').includes(d)),
-      { timeout: 5000 },
-      digits
-    );
-
-    const result = await page.evaluate(d => {
-      const cleanDigits = (str) => str.replace(/\D/g, '');
-      const rows = Array.from(document.querySelectorAll('tr'));
-      const row = rows.find(r => cleanDigits(r.innerText).includes(d));
-      if (!row) return null;
-
-      let riskText = row.getAttribute('data-bs-original-title') || '';
-      if (!riskText) {
-        const scoreEl = row.querySelector('[class*="cust_scoring"], [class*="alert_"], [class*="risk"], [class*="scoring"]');
-        if (scoreEl) {
-          riskText = scoreEl.getAttribute('title') || scoreEl.textContent || '';
-        }
-      }
-      if (!riskText) riskText = row.innerText;
-
-      const lower = riskText.toLowerCase();
-      let level = 'Unknown';
-      if (/(élevé|high|😤)/.test(lower)) level = 'High';
-      else if (/(moyen|medium|😟)/.test(lower)) level = 'Medium';
-      else if (/(faible|low|😊)/.test(lower)) level = 'Low';
-      else if (/(aucun|none|😶)/.test(lower)) level = 'None';
-
-      const deliveredMatch = riskText.match(/livr[ée]s?\s*:?[\s–-]*?(\d+)/i);
-      const returnedMatch = riskText.match(/retourn[ée]s?\s*:?[\s–-]*?(\d+)/i);
-      const delivered = deliveredMatch ? parseInt(deliveredMatch[1], 10) : 0;
-      const returned = returnedMatch ? parseInt(returnedMatch[1], 10) : 0;
-
-      return {
-        level,
-        delivered,
-        returned,
-        message: `${level} risk – ${delivered} livrés, ${returned} retournés`
-      };
-    }, digits);
-
-    if (result) info = result;
-  } catch (err) {
-    logger.warn(`Risk extraction error handled: ${err.message}`);
+    await page.waitForFunction((d) => {
+      const tips = Array.from(document.querySelectorAll(`.cust_scoring_${d} .tooltip`));
+      return tips.some(t => /Livr[ée]s?\s*:\s*\d+/i.test(t.textContent || ''));
+    }, { timeout: 20000 }, digits);
+  } catch (e) {
+    logger.warn(`Timeout waiting for scoring data for ${digits}`);
   }
 
-  return info;
-}
+  // 2) Extract: choose the non d-none block (Low/Medium/High), parse tooltip + label
+  const info = await page.evaluate((d) => {
+    const span = document.querySelector(`.cust_scoring_${d}`);
+    if (!span) return null;
 
-async function extractRiskInfoFromHTML(page, phone) {
-  const html = await page.content();
-  if (!html.includes(phone.replace(/\D/g, ''))) return null;
-  return { level: 'Unknown', delivered: 0, returned: 0, message: 'Found phone in HTML but no scoring' };
-}
+    const blocks = Array.from(span.querySelectorAll('.con-tooltip'));
+    const visible = blocks.find(b => !b.classList.contains('d-none')) || blocks[0];
+    if (!visible) return null;
 
-async function extractRiskInfoEnhanced(page, phone) {
-  let info = await extractRiskInfo(page, phone);
-  if (info.level === 'Unknown') {
-    const htmlInfo = await extractRiskInfoFromHTML(page, phone);
-    if (htmlInfo) info = htmlInfo;
-  }
-  return info;
+    // Find the tooltip that actually has numbers
+    const tipEl = Array.from(visible.querySelectorAll('.tooltip'))
+      .find(t => /Livr[ée]s?\s*:\s*\d+/i.test(t.textContent || '')) || visible.querySelector('.tooltip');
+
+    const tipTextRaw = (tipEl?.textContent || '');
+    const tipText = tipTextRaw.replace(/\s+/g, ' ').trim();
+
+    const delivered = parseInt((tipTextRaw.match(/Livr[ée]s?\s*:\s*(\d+)/i) || [])[1] || '0', 10);
+    const returned  = parseInt((tipTextRaw.match(/Retourn[ée]s?\s*:\s*(\d+)/i) || [])[1] || '0', 10);
+
+    // Label is the visible text minus tooltip text
+    const raw = (visible.textContent || '').replace(/\s+/g, ' ').trim();
+    const label = tipText ? raw.replace(tipText, '').trim() : raw;
+
+    let level = 'Unknown';
+    if (/Faible|Low|😊/i.test(label)) level = 'Low';
+    else if (/Moyen|Medium|😟/i.test(label)) level = 'Medium';
+    else if (/Élevé|High|😤/i.test(label)) level = 'High';
+    else if (/Aucune|None|😶/i.test(label)) level = 'None';
+
+    return { level, delivered, returned, message: label || 'Scoring found' };
+  }, digits);
+
+  return info || { level: 'Unknown', delivered: 0, returned: 0, message: 'Info not found' };
 }
 
 // ─────────────────────────────────────────────
 // Output helper
 // ─────────────────────────────────────────────
 function formatOutput(r) {
-  const emoji = { High: '😤', Medium: '😟', Low: '😊', None: '😶', Unknown: '❓' }[r.level] || '❓';
-  return `${r.phone} | ${emoji} ${r.level} | Livrés:${r.delivered} Retournés:${r.returned} | ${r.returnRate || '0.0'}%`;
+  // Uses message for the full French label
+  return `${r.phone} | ${r.message} | Livrés:${r.delivered} Retournés:${r.returned} | ${r.returnRate || '0.0'}%`;
 }
 
 // ─────────────────────────────────────────────
@@ -352,9 +361,12 @@ async function main() {
   let page;
   try {
     const upd = await updateOrderPhone(CONFIG.dummyOrderTracking, CONFIG.phone);
+    
     const browser = await getBrowser();
     page = await browser.newPage();
     await page.setViewport({ width: 1920, height: 1080 });
+    
+    // NOTE: If you still get 'None' or timeouts, try commenting out this interception block
     await page.setRequestInterception(true);
     page.on('request', req => {
       const t = req.resourceType();
@@ -366,10 +378,13 @@ async function main() {
 
     await navigateToOrdersPage(page);
     await searchForOrder(page, upd.tracking);
-    const info = await extractRiskInfoEnhanced(page, CONFIG.phone);
+    
+    const info = await extractRiskInfo(page, CONFIG.phone);
     const res = await addResult(CONFIG.phone, info);
+    
     console.log(formatOutput(res));
     logger.info(formatOutput(res));
+
   } catch (e) {
     logger.error(e.message);
     process.exitCode = 1;

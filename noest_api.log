@@ -1,0 +1,6 @@
+2025-12-12T23:05:09.837Z [ERROR] Missing NOEST_API_TOKEN or NOEST_USER_GUID. Put them in .env then run again.
+2025-12-12T23:06:16.296Z [INFO] CREATE attempt 1/3
+2025-12-12T23:06:18.367Z [INFO] /api/public/create/order status=422 body={"message":"The given data was invalid.","errors":{"commune":["Le champ commune sélectionné est invalide."]}}
+2025-12-12T23:06:18.368Z [INFO] CREATE attempt 1/3
+2025-12-12T23:06:18.871Z [INFO] /api/public/create/order status=422 body={"message":"The given data was invalid.","errors":{"commune":["Le champ commune sélectionné est invalide."]}}
+2025-12-12T23:06:18.872Z [ERROR] CREATE failed. Check noest_api.log lines for the exact API error (invalid token/guid or validation).
