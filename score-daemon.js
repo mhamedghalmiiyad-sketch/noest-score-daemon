@@ -3,10 +3,9 @@ const express = require('express');
 const axios = require('axios');
 const puppeteer = require('puppeteer');
 const fs = require('fs');
-const fsPromises = require('fs').promises;
 const path = require('path');
 const winston = require('winston');
-const https = require('https'); // Added for self-ping
+const https = require('https');
 
 // ─────────────────────────────────────────────
 // Logger
@@ -38,7 +37,6 @@ const CONFIG = {
   defaultWilayaId: parseInt(process.env.DEFAULT_WILAYA_ID || '14', 10),
   userDataDir: path.join(__dirname, 'puppeteer_profile'),
   masterTrackingPath: path.join(__dirname, 'master_tracking.txt'),
-  // Render usually provides this automatically, but you can set it manually too
   renderExternalUrl: process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || '3311'}`,
   timeoutMs: 20000,
 };
@@ -50,10 +48,7 @@ let browser, page;
 let queue = Promise.resolve();
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-// Unified selector to find the table in any state
 const TABLE_SEL = 'table.dataTable, table[id^="DataTables_Table_"], .dataTables_wrapper table';
-
-// Cache to prevent duplicate updates
 const lastUpdateByTracking = new Map(); 
 const SKIP_SAME_PHONE_MS = 60_000;
 
@@ -62,14 +57,11 @@ function normPhone(p) {
 }
 
 // ─────────────────────────────────────────────
-// File Helpers (Updated for Env Var Support)
+// File Helpers
 // ─────────────────────────────────────────────
 function readMasterTracking() {
-  // 1. Priority: Check Environment Variable (Good for Render)
   const envT = (process.env.MASTER_TRACKING || '').trim();
   if (envT) return envT;
-
-  // 2. Fallback: Check File
   try {
     const t = fs.readFileSync(CONFIG.masterTrackingPath, 'utf8').trim();
     return t || null;
@@ -83,7 +75,7 @@ function writeMasterTracking(tracking) {
 }
 
 // ─────────────────────────────────────────────
-// Puppeteer Initialization (Lazy)
+// Puppeteer Initialization
 // ─────────────────────────────────────────────
 async function initBrowser() {
   if (browser && page) return;
@@ -91,6 +83,7 @@ async function initBrowser() {
   logger.info("Initializing Browser...");
   browser = await puppeteer.launch({
     headless: "new", 
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, // OPTIMIZATION #4: Use system chromium
     userDataDir: CONFIG.userDataDir,
     args: [
       "--no-sandbox",
@@ -130,7 +123,8 @@ async function quickType(page, selector, text) {
 
 async function performLogin() {
   logger.info('Performing login...');
-  await page.goto(CONFIG.loginUrl, { waitUntil: 'load', timeout: 60000 });
+  // OPTIMIZATION #1: networkidle2 -> domcontentloaded
+  await page.goto(CONFIG.loginUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await quickType(page, 'input[type="email"]', CONFIG.email);
   await quickType(page, 'input[type="password"]', CONFIG.password);
   await page.click('button[type="submit"]');
@@ -139,7 +133,8 @@ async function performLogin() {
 }
 
 async function ensureOnOrdersPage() {
-  await page.goto(CONFIG.trackingPageUrl, { waitUntil: 'networkidle2', timeout: 60000 });
+  // OPTIMIZATION #1: networkidle2 -> domcontentloaded
+  await page.goto(CONFIG.trackingPageUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
   // Login Check
   const hasEmailInput = await page.$('input[type="email"]');
@@ -147,7 +142,7 @@ async function ensureOnOrdersPage() {
     logger.info('Detected login page, logging in...');
     const ok = await performLogin();
     if (!ok) throw new Error('Login failed (still on login page)');
-    await page.goto(CONFIG.trackingPageUrl, { waitUntil: 'networkidle2', timeout: 60000 });
+    await page.goto(CONFIG.trackingPageUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
 
   // Wait for Table
@@ -171,16 +166,22 @@ async function getSearchSelector() {
   return sel;
 }
 
+// OPTIMIZATION #3: Instant Search
 async function dataTableSearch(query) {
   const sel = await getSearchSelector();
-  await page.focus(sel);
-  await page.click(sel, { clickCount: 3 });
-  await page.type(sel, String(query), { delay: 20 });
 
-  await page.waitForFunction((q, sel) => {
-    const rows = Array.from(document.querySelectorAll(`${sel} tbody tr`));
+  await page.evaluate((inputSel, value) => {
+    const el = document.querySelector(inputSel);
+    if (!el) return;
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('keyup', { bubbles: true }));
+  }, sel, String(query));
+
+  await page.waitForFunction((q, tableSel) => {
+    const rows = Array.from(document.querySelectorAll(`${tableSel} tbody tr`));
     return rows.some(r => (r.innerText || '').includes(q));
-  }, { timeout: 15000 }, String(query), TABLE_SEL);
+  }, { timeout: 8000 }, String(query), TABLE_SEL);
 }
 
 async function trackingRowExists(tracking) {
@@ -191,7 +192,7 @@ async function trackingRowExists(tracking) {
 }
 
 // ─────────────────────────────────────────────
-// SCORING EXTRACTION (FIXED: NO 20s TIMEOUT)
+// SCORING EXTRACTION
 // ─────────────────────────────────────────────
 async function extractScoreFromTrackingRow(tracking) {
   return page.evaluate(async (t, tableSel) => {
@@ -208,7 +209,9 @@ async function extractScoreFromTrackingRow(tracking) {
         hoverTarget.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
         hoverTarget.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
     }
-    await sleep(500); // Short wait for JS to render tooltip
+    
+    // OPTIMIZATION #5: Reduced sleep 500ms -> 150ms
+    await sleep(150); 
 
     const blocks = Array.from(row.querySelectorAll('.con-tooltip'));
     const best = blocks[0] || null;
@@ -242,7 +245,7 @@ async function extractScoreFromTrackingRow(tracking) {
 }
 
 // ─────────────────────────────────────────────
-// API Helpers (FIXED: FAIL FAST)
+// API Helpers (FAIL FAST)
 // ─────────────────────────────────────────────
 async function apiUpdatePhone(tracking, phone) {
   const res = await axios.post(`${CONFIG.apiBase}/api/public/update/order`, {
@@ -254,7 +257,6 @@ async function apiUpdatePhone(tracking, phone) {
   
   logger.info(`API update status=${res.status} body=${JSON.stringify(res.data)}`);
   
-  // FAIL FAST CHECK
   if (res.status !== 200 || res.data?.success !== true) {
       throw new Error(`API Refused Update: ${JSON.stringify(res.data)}`);
   }
@@ -310,45 +312,34 @@ async function apiValidateOrder(tracking) {
 async function handleTrigger({ phone, tracking, force }) {
   if (!phone) throw new Error('Missing phone');
 
-  // Load from Env or File
   let master = tracking || readMasterTracking();
   
   if (!master) {
-      // If we don't have a tracking, and none is provided, we can't proceed
-      // But maybe the user wants us to create one? 
-      // For now, let's assume if tracking is missing, we fail unless logic creates one.
-      // But usually, you should set MASTER_TRACKING in env.
       if (!tracking) logger.warn("No MASTER_TRACKING found. Will attempt creation if validation fails.");
   }
 
   const p = normPhone(phone);
 
-  // 1) Update phone (Fail Fast if API rejects it)
+  // 1) Update phone (Fail Fast)
   if(master) {
       const prev = lastUpdateByTracking.get(master);
       if (!force && prev && prev.phone === p && (Date.now() - prev.at) < SKIP_SAME_PHONE_MS) {
         logger.info(`Skip API update (same phone) tracking=${master} phone=${p}`);
       } else {
-        await apiUpdatePhone(master, p); // This now THROWS if invalid
+        await apiUpdatePhone(master, p); 
         lastUpdateByTracking.set(master, { phone: p, at: Date.now() });
       }
   }
 
-  // 2) Refresh Puppeteer
+  // 2) Refresh/Ensure Page
+  // OPTIMIZATION #2: Removed page.reload() and subsequent wait logic
   await ensureOnOrdersPage();
-  await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
-  
-  try {
-     await page.waitForFunction((sel) => !!document.querySelector(sel), { timeout: 30000 }, TABLE_SEL);
-  } catch (e) {
-     await ensureOnOrdersPage(); 
-  }
 
   if(master) {
       await dataTableSearch(master);
   }
 
-  // 3) Create new master if missing (Logic preserved)
+  // 3) Create new master if missing
   let exists = master ? await trackingRowExists(master) : false;
   
   if (!exists) {
@@ -360,15 +351,15 @@ async function handleTrigger({ phone, tracking, force }) {
     writeMasterTracking(master);
     lastUpdateByTracking.set(master, { phone: p, at: Date.now() });
     
-    // Set ENV for this session conceptually (though it won't persist restart without Render Dashboard change)
     process.env.MASTER_TRACKING = master;
 
+    // We do need a reload if we just created a new order to see it in the table list
     await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForFunction((sel) => !!document.querySelector(sel), { timeout: 30000 }, TABLE_SEL);
     await dataTableSearch(master);
   }
 
-  // 4) Extract (Robust version)
+  // 4) Extract
   const score = await extractScoreFromTrackingRow(master);
   if (!score) throw new Error('Could not extract scoring from row (Row missing after search)');
 
@@ -411,7 +402,7 @@ async function start() {
   });
   
   // ─────────────────────────────────────────────
-  // SELF-PING (Keep Alive)
+  // SELF-PING
   // ─────────────────────────────────────────────
   if (CONFIG.renderExternalUrl) {
       logger.info(`Initializing Self-Ping to: ${CONFIG.renderExternalUrl}`);
@@ -422,12 +413,12 @@ async function start() {
           }).on('error', (e) => {
               logger.error(`Ping failed: ${e.message}`);
           });
-      }, 2 * 60 * 1000); // Ping every 2 minutes
+      }, 2 * 60 * 1000);
   }
 
   logger.info("Warming up browser in background...");
   initBrowser().then(() => logger.info("Browser Warmup Complete."))
-               .catch(e => logger.error(`Browser Warmup Failed: ${e.message}`));
+                .catch(e => logger.error(`Browser Warmup Failed: ${e.message}`));
 }
 
 process.on('SIGINT', async () => { try { await browser?.close(); } finally { process.exit(0); } });
