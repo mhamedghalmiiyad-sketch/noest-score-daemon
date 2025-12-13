@@ -184,6 +184,24 @@ async function dataTableSearch(query) {
   }, { timeout: 8000 }, String(query), TABLE_SEL);
 }
 
+// ─────────────────────────────────────────────
+// NEW HELPER: Loose Search (No assertion)
+// ─────────────────────────────────────────────
+async function dataTableSearchLoose(query) {
+  const sel = await getSearchSelector();
+  await page.evaluate((inputSel, value) => {
+    const el = document.querySelector(inputSel);
+    if (!el) return;
+    el.value = value;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('keyup', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, sel, String(query));
+
+  // allow DataTables to filter (don’t require match, so “not found” won’t throw)
+  await sleep(350);
+}
+
 async function trackingRowExists(tracking) {
   return page.evaluate((t, sel) => {
     const rows = Array.from(document.querySelectorAll(`${sel} tbody tr`));
@@ -242,6 +260,57 @@ async function extractScoreFromTrackingRow(tracking) {
       tooltipFound: !!tipRaw
     };
   }, String(tracking), TABLE_SEL);
+}
+
+// ─────────────────────────────────────────────
+// NEW HELPER: Extract from Visible Row (Phone)
+// ─────────────────────────────────────────────
+async function extractScoreFromFirstVisibleRow(expectedDigits) {
+  return page.evaluate((tableSel, expectedDigits) => {
+    const normDigits = (s) => String(s || '').replace(/\D/g, '');
+
+    const rows = Array.from(document.querySelectorAll(`${tableSel} tbody tr`))
+      .filter(r => getComputedStyle(r).display !== 'none');
+
+    // pick first visible row that matches the searched phone digits
+    const row = rows.find(r => normDigits(r.innerText).includes(expectedDigits));
+    if (!row) return null;
+
+    const hoverTarget = row.querySelector('.con-tooltip') || row;
+    if (hoverTarget) {
+      hoverTarget.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+      hoverTarget.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    }
+
+    const blocks = Array.from(row.querySelectorAll('.con-tooltip'));
+    const best = blocks[0] || null;
+
+    const tipEl = best?.querySelector('.tooltip') || row.querySelector('.tooltip');
+    const tipRaw = (tipEl?.textContent || '').replace(/\s+/g, ' ').trim();
+
+    const delivered = tipRaw.match(/Livr[ée]s?\s*:\s*(\d+)/i)?.[1];
+    const returned  = tipRaw.match(/Retourn[ée]s?\s*:\s*(\d+)/i)?.[1];
+
+    const rawLabel = (best?.textContent || '').replace(/\s+/g, ' ').trim();
+
+    let level = 'Unknown';
+    if (/Faible|😊/i.test(rawLabel)) level = 'Low';
+    else if (/Moyen|😟/i.test(rawLabel)) level = 'Medium';
+    else if (/Élevé|😤/i.test(rawLabel)) level = 'High';
+    else if (/Aucune|😶/i.test(rawLabel)) level = 'None';
+
+    const phoneMatch = (row.innerText || '').match(/\b0\d{9}\b/);
+    const phone = phoneMatch ? phoneMatch[0] : null;
+
+    return {
+      phone,
+      level,
+      label: rawLabel || null,
+      delivered: delivered ? parseInt(delivered, 10) : null,
+      returned: returned ? parseInt(returned, 10) : null,
+      tooltipFound: !!tipRaw
+    };
+  }, TABLE_SEL, String(expectedDigits || ''));
 }
 
 // ─────────────────────────────────────────────
@@ -382,6 +451,35 @@ async function start() {
   });
 
   app.get('/health', (req, res) => res.json({ ok: true, master: readMasterTracking() }));
+
+  // ─────────────────────────────────────────────
+  // NEW ROUTE: /precheck (Lookup Only)
+  // ─────────────────────────────────────────────
+  app.post('/precheck', (req, res) => {
+    queue = queue.then(async () => {
+      try {
+        await initBrowser();
+
+        const phone = normPhone(req.body?.phone);
+        if (!phone || phone.length !== 10) throw new Error("Invalid phone");
+
+        await ensureOnOrdersPage();
+
+        // Search by phone (lookup only)
+        await dataTableSearchLoose(phone);
+
+        // Extract score from first visible matching row
+        const score = await extractScoreFromFirstVisibleRow(phone);
+
+        if (!score) return res.json({ success: true, found: false, phone });
+
+        res.json({ success: true, found: true, ...score, ts: new Date().toISOString() });
+      } catch (e) {
+        logger.error(e.message);
+        res.status(500).json({ success: false, error: e.message });
+      }
+    });
+  });
 
   app.post('/score', (req, res) => {
     queue = queue.then(async () => {
